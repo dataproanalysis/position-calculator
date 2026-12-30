@@ -17,6 +17,10 @@ public final class PositionCalculator {
     }
 
     public static Position calculate(Position initialPosition, Velocity velocity, double elapsedTime) {
+        if (elapsedTime < 0.0) {
+            throw new IllegalArgumentException("Elapsed time must not be negative");
+        }
+
         return new Position(
                 advanceCoordinate(initialPosition.x(), velocity.x(), elapsedTime),
                 advanceCoordinate(initialPosition.y(), velocity.y(), elapsedTime));
