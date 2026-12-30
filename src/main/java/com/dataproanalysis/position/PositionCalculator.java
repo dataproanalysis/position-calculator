@@ -11,7 +11,11 @@ public final class PositionCalculator {
             double velocityY,
             double elapsedTime) {
         return new Position(
-                initialX + velocityX * elapsedTime,
-                initialY + velocityY * elapsedTime);
+                advanceCoordinate(initialX, velocityX, elapsedTime),
+                advanceCoordinate(initialY, velocityY, elapsedTime));
+    }
+
+    private static double advanceCoordinate(double initial, double velocity, double elapsedTime) {
+        return initial + velocity * elapsedTime;
     }
 }
