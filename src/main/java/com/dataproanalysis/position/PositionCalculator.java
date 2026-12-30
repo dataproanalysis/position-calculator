@@ -10,6 +10,8 @@ public final class PositionCalculator {
             double velocityX,
             double velocityY,
             double elapsedTime) {
-        return null;
+        return new Position(
+                initialX + velocityX * elapsedTime,
+                initialY + velocityY * elapsedTime);
     }
 }
