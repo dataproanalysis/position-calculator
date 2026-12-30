@@ -15,6 +15,15 @@ public final class PositionCalculator {
                 advanceCoordinate(initialY, velocityY, elapsedTime));
     }
 
+    public static Position calculate(Position initialPosition, Velocity velocity, double elapsedTime) {
+        return calculate(
+                initialPosition.x(),
+                initialPosition.y(),
+                velocity.x(),
+                velocity.y(),
+                elapsedTime);
+    }
+
     private static double advanceCoordinate(double initial, double velocity, double elapsedTime) {
         return initial + velocity * elapsedTime;
     }
