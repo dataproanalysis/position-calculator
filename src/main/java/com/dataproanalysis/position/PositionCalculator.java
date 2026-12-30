@@ -17,13 +17,16 @@ public final class PositionCalculator {
     }
 
     public static Position calculate(Position initialPosition, Velocity velocity, double elapsedTime) {
-        if (elapsedTime < 0.0) {
-            throw new IllegalArgumentException("Elapsed time must not be negative");
-        }
-
+        validateElapsedTime(elapsedTime);
         return new Position(
                 advanceCoordinate(initialPosition.x(), velocity.x(), elapsedTime),
                 advanceCoordinate(initialPosition.y(), velocity.y(), elapsedTime));
+    }
+
+    private static void validateElapsedTime(double elapsedTime) {
+        if (elapsedTime < 0.0) {
+            throw new IllegalArgumentException("Elapsed time must not be negative");
+        }
     }
 
     private static double advanceCoordinate(double initial, double velocity, double elapsedTime) {
